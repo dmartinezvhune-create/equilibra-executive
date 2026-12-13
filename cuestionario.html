@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Diagnóstico de viabilidad · Equilibra Executive · Closer Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--void:#060606;--void2:#0c0c0c;--panel:#111110;--line:#2a2620;--gold:#C9A84C;--gold2:#E2C77F;--gold3:#8a7235;--ivory:#F3EEE2;--mute:#a49e90;--dim:#6f6a5f;--ok:#7fb069}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--ivory);font-family:'DM Sans',system-ui,sans-serif;font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+p,.just{text-align:justify;hyphens:none;-webkit-hyphens:none}
+a{color:var(--gold2)}
+::selection{background:var(--gold);color:#000}
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;height:62px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(6,6,6,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,168,76,.12)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.22em;font-size:13px;color:var(--ivory)}
+.brand b span{color:var(--gold)}
+.top .pct{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.18em;color:var(--gold)}
+.bar{position:fixed;top:62px;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));z-index:51;transition:width .5s ease}
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 24px 70px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 50% 40%,rgba(201,168,76,.14),transparent 55%);animation:breathe 9s ease-in-out infinite}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 50% 45%,#000 10%,transparent 65%)}
+@keyframes breathe{50%{transform:scale(1.08);opacity:.7}}
+.seal{width:132px;height:132px;position:relative;z-index:2;margin-bottom:34px}
+.seal svg{width:100%;height:100%;overflow:visible}
+.seal .hx{stroke-dasharray:520;stroke-dashoffset:520;animation:draw 2.4s ease forwards}
+.seal .hx2{stroke-dasharray:520;stroke-dashoffset:520;animation:draw 2.4s .5s ease forwards}
+.seal .ck{stroke-dasharray:90;stroke-dashoffset:90;animation:draw 1s 1.8s ease forwards}
+.seal .orb{transform-origin:66px 66px;animation:spin 18s linear infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eyebrow{font-family:'Cinzel',serif;font-size:12px;letter-spacing:.42em;color:var(--gold);margin-bottom:18px;position:relative;z-index:2}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(40px,7vw,84px);line-height:1.02;position:relative;z-index:2;max-width:980px}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(20px,2.4vw,27px);color:var(--mute);margin:22px auto 0;max-width:720px;position:relative;z-index:2;text-align:center}
+.chips{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:38px;position:relative;z-index:2}
+.chip{border:1px solid var(--line);border-radius:40px;padding:9px 18px;font-size:13px;color:var(--mute);background:rgba(255,255,255,.015)}
+.chip b{color:var(--gold2);font-weight:500}
+.cta{margin-top:44px;position:relative;z-index:2;display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0a0a;border:0;border-radius:2px;padding:17px 38px;font-family:'Cinzel',serif;font-weight:700;letter-spacing:.2em;font-size:13px;cursor:pointer;text-decoration:none;box-shadow:0 10px 40px rgba(201,168,76,.22);transition:transform .25s,box-shadow .25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 16px 50px rgba(201,168,76,.32)}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;font-size:11px;letter-spacing:.3em;color:var(--dim);font-family:'Cinzel',serif}
+/* intro */
+.intro{max-width:1080px;margin:0 auto;padding:40px 28px 90px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.step{border:1px solid var(--line);background:linear-gradient(180deg,rgba(201,168,76,.05),transparent);padding:30px 26px;border-radius:3px;position:relative}
+.step .n{font-family:'Cinzel',serif;color:var(--gold);font-size:34px;line-height:1;margin-bottom:14px}
+.step h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;margin-bottom:8px}
+.step p{color:var(--mute);font-size:14.5px}
+/* app */
+.app{max-width:1240px;margin:0 auto;padding:0 28px 120px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;align-items:start}
+.side{position:sticky;top:90px;border:1px solid var(--line);background:var(--void2);border-radius:3px;padding:22px 0}
+.side h4{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.3em;color:var(--gold);padding:0 22px 14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.side button{all:unset;display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:11px 22px;cursor:pointer;font-size:14px;color:var(--mute);transition:background .2s,color .2s}
+.side button:hover{background:rgba(201,168,76,.05);color:var(--ivory)}
+.side button.on{color:var(--ivory);background:rgba(201,168,76,.08);box-shadow:inset 2px 0 0 var(--gold)}
+.side .dot{width:24px;height:24px;flex:0 0 24px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-family:'Cinzel',serif;font-size:11px;color:var(--gold)}
+.side button.done .dot{background:var(--gold);color:#000;border-color:var(--gold)}
+.side .save{padding:16px 22px 0;margin-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+.side .save i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:7px;vertical-align:1px}
+.card{border:1px solid var(--line);background:linear-gradient(180deg,#0f0f0e,#0a0a0a);border-radius:3px;padding:48px 52px;display:none;animation:fade .5s ease}
+.card.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card .kick{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.34em;color:var(--gold)}
+.card h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(32px,4vw,46px);line-height:1.1;margin:10px 0 12px}
+.card .lead{color:var(--mute);font-size:15.5px;max-width:760px;margin-bottom:34px}
+.q{margin-bottom:30px}
+.q label.t{display:block;font-weight:500;font-size:15.5px;margin-bottom:6px;color:var(--ivory)}
+.q .h{display:block;font-size:13px;color:var(--dim);margin-bottom:12px}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;background:#0b0b0a;border:1px solid var(--line);border-radius:2px;color:var(--ivory);font:inherit;font-weight:400;font-size:15px;padding:14px 16px;outline:none;transition:border .2s,box-shadow .2s}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--gold3);box-shadow:0 0 0 3px rgba(201,168,76,.12)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:2px;padding:13px 16px;font-size:14.5px;color:var(--mute);cursor:pointer;transition:all .2s;min-height:52px}
+.opt span:before{content:"";width:16px;height:16px;flex:0 0 16px;border:1px solid var(--gold3);border-radius:50%;transition:all .2s}
+.opt input[type=checkbox]+span:before{border-radius:2px}
+.opt span:hover{border-color:var(--gold3);color:var(--ivory)}
+.opt input:checked+span{border-color:var(--gold);color:var(--ivory);background:rgba(201,168,76,.07)}
+.opt input:checked+span:before{background:var(--gold);box-shadow:inset 0 0 0 2px #0b0b0a}
+.opt input:focus-visible+span{box-shadow:0 0 0 3px rgba(201,168,76,.25)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:40px;padding-top:28px;border-top:1px solid var(--line);gap:14px}
+.btn{all:unset;cursor:pointer;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.2em;padding:15px 28px;border:1px solid var(--line);color:var(--mute);border-radius:2px;transition:all .2s;text-align:center}
+.btn:hover{border-color:var(--gold3);color:var(--ivory)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0a0a;border-color:transparent;font-weight:700}
+.btn.gold:hover{filter:brightness(1.07)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.count{font-size:13px;color:var(--dim)}
+.note{border-left:2px solid var(--gold);background:rgba(201,168,76,.05);padding:16px 20px;font-size:14px;color:var(--mute);margin:-6px 0 30px}
+/* final */
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 34px}
+.sum div{border:1px solid var(--line);padding:18px;text-align:center}
+.sum b{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--gold2);font-weight:500;line-height:1}
+.sum span{font-size:12px;color:var(--dim);letter-spacing:.06em}
+.miss{color:#d9a66b;font-size:14px;margin-bottom:22px}
+.send{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.send .btn{padding:18px 14px}
+.ref{margin-top:26px;font-size:13px;color:var(--dim)}
+.ref b{color:var(--gold2);font-family:'Cinzel',serif;letter-spacing:.12em}
+.done{display:none;text-align:center;padding:30px 0 0}
+.done.on{display:block}
+.done h3{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:500;color:var(--gold2)}
+footer{border-top:1px solid var(--line);padding:46px 28px;text-align:center;color:var(--dim);font-size:13px}
+footer .sig{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--ivory);font-style:italic}
+footer .sig+div{font-family:'Cinzel',serif;letter-spacing:.2em;font-size:11px;color:var(--gold);margin-top:6px}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:900px){
+ .app{grid-template-columns:1fr;gap:18px}
+ .side{position:static;overflow-x:auto;padding:10px}
+ #sidenav{display:flex;gap:6px}
+ .side h4,.side .save{display:none}
+ .side button{width:auto;flex:0 0 auto;padding:8px 12px;font-size:13px;white-space:nowrap}
+ .side button.on{box-shadow:inset 0 -2px 0 var(--gold)}
+ .intro{grid-template-columns:1fr}
+ .card{padding:32px 22px}
+ .opts,.row2,.send{grid-template-columns:1fr}
+ .sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .top{padding:0 16px}
+ .brand b{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <a class="brand" href="#inicio">
+  <svg width="26" height="26" viewBox="0 0 132 132"><path d="M66 8 116 37v58L66 124 16 95V37Z" fill="none" stroke="#C9A84C" stroke-width="6"/><path d="M44 67l15 15 30-32" fill="none" stroke="#C9A84C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <b>CLOSER <span>SEARCH</span></b>
+ </a>
+ <div class="pct" id="pct">0 %</div>
+</header>
+<div class="bar" id="bar"></div>
+
+<section class="hero" id="inicio">
+ <div class="seal">
+  <svg viewBox="0 0 132 132">
+   <g class="orb"><circle cx="66" cy="66" r="64" fill="none" stroke="rgba(201,168,76,.25)" stroke-width=".7" stroke-dasharray="2 7"/></g>
+   <path class="hx" d="M66 8 116 37v58L66 124 16 95V37Z" fill="none" stroke="#C9A84C" stroke-width="2"/>
+   <path class="hx2" d="M66 20 106 43v46L66 112 26 89V43Z" fill="none" stroke="rgba(201,168,76,.45)" stroke-width="1"/>
+   <path class="ck" d="M46 67l14 14 28-30" fill="none" stroke="#E2C77F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+ </div>
+ <div class="eyebrow">DIAGNÓSTICO DE VIABILIDAD</div>
+ <h1>Equilibra Executive<br><em>Miriam</em></h1>
+ <p class="sub">Unas preguntas clave para preparar nuestra llamada y saber, con datos, si un setter o un equipo de cierre puede hacer crecer tus ventas.</p>
+ <div class="chips">
+  <div class="chip"><b>8</b> bloques</div>
+  <div class="chip"><b>10</b> minutos</div>
+  <div class="chip">Se guarda <b>solo</b></div>
+  <div class="chip"><b>Confidencial</b></div>
+ </div>
+ <a class="cta" href="#empezar">EMPEZAR →</a>
+ <div class="scroll">CÓMO FUNCIONA ↓</div>
+</section>
+
+<section class="intro">
+ <div class="step reveal"><div class="n">01</div><h3>Responde con calma</h3><p>Son 8 bloques sobre tu negocio, tu oferta y cómo vendes hoy. No hay respuestas buenas ni malas, solo las tuyas. Si no sabes un dato exacto, pon una aproximación.</p></div>
+ <div class="step reveal"><div class="n">02</div><h3>Puedes parar y volver</h3><p>Todo lo que escribes se guarda automáticamente en este dispositivo. Puedes cerrar la página y seguir más tarde desde el mismo punto.</p></div>
+ <div class="step reveal"><div class="n">03</div><h3>Envíamelo</h3><p>Al terminar se descarga un PDF con tus respuestas y se abre WhatsApp o el correo para que me lo envíes. Con él llego a nuestra llamada con tu caso ya analizado.</p></div>
+</section>
+
+<main class="app" id="empezar">
+ <aside class="side">
+  <h4>TU DIAGNÓSTICO</h4>
+  <div id="sidenav"></div>
+  <div class="save"><i></i><span id="saved">Guardado automático activo</span></div>
+ </aside>
+ <div id="cards"></div>
+</main>
+
+<footer>
+ <div class="sig">David Martínez-Bayer</div>
+ <div>CEO Y FUNDADOR DE CLOSER SEARCH</div>
+ <p style="margin-top:18px;text-align:center"><a href="https://www.closersearch.com" target="_blank" rel="noopener">www.closersearch.com</a> · david@closersearch.com</p>
+ <p style="margin-top:10px;text-align:center">Tus respuestas son confidenciales y solo se usan para preparar tu diagnóstico.</p>
+</footer>
+
+<script>
+const WA='34663347696', MAIL='david@closersearch.com', KEY='cs_diag_equilibra_v1', WHO='Miriam', SLUG='EQ', SUBT='Equilibra Executive · Diagnóstico de viabilidad', FIRST='Miriam';
+const B=[
+ {k:'TU NEGOCIO',t:'Equilibra Executive hoy',l:'Para entender en qué momento está tu proyecto.',q:[
+  ['que','txt','¿Qué hace Equilibra Executive?','En dos o tres frases, como se lo contarías a un cliente.'],
+  ['facturacion','sel','¿Cuánto factura al mes, de media?','Una aproximación es suficiente.',['Menos de 3.000 €','De 3.000 a 8.000 €','De 8.000 a 20.000 €','Más de 20.000 €','Prefiero no decirlo']],
+  ['equipo','sel','¿Cuántas personas trabajan en el proyecto?','',['Solo yo','De 2 a 3','De 4 a 10','Más de 10']],
+  ['quienvende','chk','¿Quién se encarga hoy de vender?','',['Yo','Mi socia o socio','Un comercial','Setters o closers externos','Nadie de forma dedicada']]
+ ]},
+ {k:'TU OFERTA',t:'Lo que vendes',l:'Tus servicios, precios y a quién se los vendes.',q:[
+  ['servicios','txt','¿Qué servicios o programas vendes y a qué precio?','Por ejemplo, programas para directivos, formación para empresas, procesos individuales...'],
+  ['cerrar','txt','¿Qué te gustaría que cerrara un equipo por ti?','El equipo solo trabajaría donde tú decidas.'],
+  ['ticket','sel','¿Cuál es el ticket medio de una venta?','',['Menos de 500 €','De 500 a 1.500 €','De 1.500 a 3.000 €','De 3.000 a 6.000 €','Más de 6.000 €']],
+  ['b2b','rad','¿A quién vendes sobre todo?','',['A empresas','A directivos o profesionales que pagan ellos','A los dos por igual']],
+  ['capacidad','sel','¿Cuántos clientes nuevos podrías atender al mes?','',['Menos de 3','De 3 a 5','De 6 a 10','Más de 10']]
+ ]},
+ {k:'CAPTACIÓN',t:'De dónde llegan los clientes',l:'El volumen y el origen de los contactos es lo que más pesa en la viabilidad.',q:[
+  ['origen','chk','¿Por dónde te llegan hoy los clientes?','',['Recomendaciones','LinkedIn','Web','Eventos o ponencias','Publicidad pagada','Partners o colaboradores','Prospección en frío']],
+  ['leads','sel','¿Cuántos contactos interesados recibes al mes?','',['Menos de 5','De 5 a 15','De 15 a 40','Más de 40','No lo mido']],
+  ['base','sel','¿Tienes una base de contactos o antiguos clientes que se podría trabajar?','',['No','Menos de 100','De 100 a 500','Más de 500']],
+  ['ads','sel','¿Cuánto inviertes al mes en captación?','',['Nada','Menos de 300 €','De 300 a 1.000 €','Más de 1.000 €']],
+  ['setter','txt','En tu reserva hablabas de ver si es viable un setter. ¿Qué tienes en mente exactamente?','Qué haría, con qué contactos y qué esperas que consiga.']
+ ]},
+ {k:'CÓMO VENDES',t:'Tu proceso de venta',l:'Lo que pasa desde que alguien se interesa hasta que contrata.',q:[
+  ['proceso','txt','Cuéntame qué pasa hoy cuando llega un contacto','Quién responde, si hay reunión, cuándo se envía la propuesta y cómo se hace el seguimiento.'],
+  ['cierres','sel','¿Cuántos clientes nuevos cierras al mes?','',['Ninguno o casi ninguno','1 o 2','De 3 a 5','Más de 5']],
+  ['ciclo','sel','¿Cuánto tarda de media un cliente desde el primer contacto hasta contratar?','',['Menos de 1 semana','De 1 a 4 semanas','De 1 a 3 meses','Más de 3 meses']],
+  ['objeciones','txt','¿Por qué no compran los que no compran?','']
+ ]},
+ {k:'TU CLIENTE',t:'Tu cliente ideal',l:'A quién vendes mejor y quién decide la compra.',q:[
+  ['perfil','txt','Describe a tu cliente ideal','Cargo, sector, tamaño de empresa y qué quiere conseguir.'],
+  ['decide','txt','¿Quién toma la decisión de compra?','Dirección general, recursos humanos, el propio directivo...']
+ ]},
+ {k:'EXPERIENCIA',t:'Setters y closers',l:'Lo que ya has probado nos ahorra repetir errores.',q:[
+  ['previa','rad','¿Has trabajado antes con setters o closers?','',['Nunca','Sí, y funcionó','Sí, y no funcionó','Lo estoy haciendo ahora']],
+  ['previatxt','txt','Si lo has probado, ¿qué pasó?','Qué salió bien, qué salió mal y por qué lo dejaste.']
+ ]},
+ {k:'COLABORACIÓN',t:'Cómo trabajaríamos',l:'Para proponerte un modelo que funcione para las dos partes.',q:[
+  ['modelo','rad','¿Qué modelo de colaboración te encaja más?','',['Solo comisión sobre ventas','Comisión y una cuota de arranque','Una comisión fija por cada cliente cerrado','No lo sé, prefiero que me lo propongas']],
+  ['materiales','chk','¿Qué tienes ya preparado para vender?','',['Presentación o dossier','Casos de éxito o testimonios','Precios cerrados','Guion de llamada','CRM','Nada de lo anterior']]
+ ]},
+ {k:'OBJETIVOS',t:'Objetivos y contacto',l:'Lo último. Gracias por tu tiempo.',q:[
+  ['meta','txt','¿Qué te gustaría conseguir en los próximos 3 meses?','Por ejemplo, cuántos clientes nuevos al mes o cuánto facturar.'],
+  ['urgencia','rad','¿Cuándo te gustaría tenerlo en marcha?','',['Lo antes posible','En 1 o 2 meses','En 3 meses o más','Solo estoy explorando']],
+  ['decisor','rad','¿Decides tú sola o hay alguien más en la decisión?','',['Decido yo','Lo decido con otra persona']],
+  ['nombre','in','Nombre y apellidos','','text'],
+  ['email','in','Correo electrónico','','email'],
+  ['tel','in','WhatsApp','','tel'],
+  ['extra','txt','¿Algo más que quieras que sepa antes de la llamada?','']
+ ]}
+];
+const S={"nombre": "Miriam", "email": "equilibraexe@gmail.com", "tel": "+34 690 261 924"};
+let D={};try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+Object.keys(S).forEach(k=>{if(D[k]==null)D[k]=S[k]});
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const total=B.reduce((a,b)=>a+b.q.length,0);
+function filled(id){const v=D[id];return Array.isArray(v)?v.length>0:(v!=null&&String(v).trim()!=='')}
+function render(){
+ const sn=document.getElementById('sidenav'),cs=document.getElementById('cards');
+ sn.innerHTML=B.map((b,i)=>`<button data-i="${i}"><span class="dot">${i+1}</span>${esc(b.t)}</button>`).join('')+`<button data-i="${B.length}"><span class="dot">✓</span>Revisar y enviar</button>`;
+ cs.innerHTML=B.map((b,i)=>`<section class="card" data-c="${i}"><div class="kick">BLOQUE ${i+1} DE ${B.length} · ${b.k}</div><h2>${esc(b.t)}</h2><p class="lead">${esc(b.l)}</p>${i==2?'<div class="note">Si no tienes las cifras exactas, una estimación nos vale. Lo importante es el orden de magnitud.</div>':''}${b.q.map(q).join('')}<div class="nav"><button class="btn" data-go="${i-1}" ${i==0?'disabled':''}>← ANTERIOR</button><span class="count">${i+1} / ${B.length}</span><button class="btn gold" data-go="${i+1}">${i==B.length-1?'REVISAR →':'SIGUIENTE →'}</button></div></section>`).join('')+final();
+ sn.querySelectorAll('button').forEach(x=>x.onclick=()=>go(+x.dataset.i));
+ cs.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>go(+x.dataset.go));
+ cs.querySelectorAll('input,textarea,select').forEach(el=>{el.addEventListener('input',upd);el.addEventListener('change',upd)});
+ document.getElementById('bpdf').onclick=()=>pdf(true);
+ document.getElementById('bwa').onclick=()=>{pdf(true);setTimeout(()=>{window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg()),'_blank');fin()},600)};
+ document.getElementById('bml').onclick=()=>{pdf(true);setTimeout(()=>{location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Diagnóstico de viabilidad · '+WHO)+'&body='+encodeURIComponent(msg()+'\n\nTe adjunto el PDF con mis respuestas.');fin()},600)};
+ go(0,true);prog();
+}
+function q([id,ty,lab,h,o,itype]){
+ let f='';const v=D[id];
+ if(ty=='txt')f=`<textarea data-id="${id}" placeholder="Escribe aquí">${esc(v)}</textarea>`;
+ else if(ty=='in')f=`<input type="${itype||'text'}" data-id="${id}" value="${esc(v)}">`;
+ else if(ty=='sel')f=`<select data-id="${id}"><option value="">Elige una opción</option>${o.map(x=>`<option ${v==x?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+ else{const t=ty=='chk'?'checkbox':'radio';f=`<div class="opts${o.length<3?' one':''}">${o.map(x=>`<label class="opt"><input type="${t}" name="${id}" data-id="${id}" value="${esc(x)}" ${(t=='checkbox'?(v||[]).includes(x):v==x)?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div>`}
+ return `<div class="q"><label class="t">${esc(lab)}</label>${h?`<span class="h">${esc(h)}</span>`:''}${f}</div>`;
+}
+function final(){return `<section class="card" data-c="${B.length}"><div class="kick">ÚLTIMO PASO</div><h2>Revisa y envíamelo</h2><p class="lead">Gracias, ${esc(FIRST)}. Con estas respuestas preparo tu diagnóstico antes de nuestra llamada.</p><div class="sum" id="sum"></div><div class="miss" id="miss"></div><div class="send"><button class="btn gold" id="bwa">ENVIAR POR WHATSAPP</button><button class="btn" id="bml">ENVIAR POR CORREO</button><button class="btn" id="bpdf">DESCARGAR PDF</button></div><p class="ref just">Al pulsar enviar se descarga el PDF con tus respuestas. Adjúntalo en el WhatsApp o en el correo que se abre. Referencia de tu diagnóstico <b id="ref"></b></p><div class="done" id="done"><h3>¡Recibido, gracias!</h3><p style="text-align:center;color:var(--mute)">Si no se abrió WhatsApp, escríbeme al +34 663 347 696 o a david@closersearch.com con el PDF.</p></div></section>`}
+function upd(e){
+ const el=e.target,id=el.dataset.id;
+ if(el.type=='checkbox')D[id]=[...document.querySelectorAll(`input[name="${id}"]:checked`)].map(x=>x.value);
+ else D[id]=el.value;
+ try{localStorage.setItem(KEY,JSON.stringify(D))}catch(err){}
+ document.getElementById('saved').textContent='Guardado '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+ prog();
+}
+let cur=0;
+function go(i,silent){
+ if(i<0||i>B.length)return;cur=i;
+ document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',+c.dataset.c==i));
+ document.querySelectorAll('#sidenav button').forEach(b=>b.classList.toggle('on',+b.dataset.i==i));
+ if(i==B.length)summary();
+ if(!silent)document.getElementById('empezar').scrollIntoView({behavior:'smooth'});
+}
+function prog(){
+ let n=0;B.forEach((b,i)=>{const c=b.q.filter(x=>filled(x[0])).length;n+=c;const btn=document.querySelector(`#sidenav button[data-i="${i}"]`);if(btn)btn.classList.toggle('done',c>=Math.ceil(b.q.length*.6))});
+ const p=Math.round(n/total*100);document.getElementById('pct').textContent=p+' %';document.getElementById('bar').style.width=p+'%';return p;
+}
+// valoración interna (no se muestra al cliente)
+function score(){
+ const pick=(id,m)=>m[D[id]]||0;let s=0;
+ s+=pick('ticket',{'Menos de 500 €':4,'De 500 a 1.500 €':10,'De 1.500 a 3.000 €':17,'De 3.000 a 6.000 €':22,'Más de 6.000 €':25});
+ const o=D.origen||[];s+=Math.min(15,(o.includes('Recomendaciones')?4:0)+(o.includes('LinkedIn')?4:0)+(o.includes('Web')?3:0)+(o.includes('Eventos o ponencias')?3:0)+(o.includes('Publicidad pagada')?4:0)+(o.includes('Partners o colaboradores')?3:0));
+ s+=pick('leads',{'Menos de 5':2,'De 5 a 15':7,'De 15 a 40':12,'Más de 40':15,'No lo mido':2});
+ s+=pick('base',{'Menos de 100':3,'De 100 a 500':6,'Más de 500':8});
+ s+=pick('cierres',{'1 o 2':5,'De 3 a 5':8,'Más de 5':10});
+ s+=pick('ads',{'Menos de 300 €':2,'De 300 a 1.000 €':4,'Más de 1.000 €':5});
+ s+=pick('capacidad',{'Menos de 3':1,'De 3 a 5':3,'De 6 a 10':5,'Más de 10':5});
+ s+=pick('ciclo',{'Menos de 1 semana':5,'De 1 a 4 semanas':4,'De 1 a 3 meses':2,'Más de 3 meses':1});
+ s+=pick('modelo',{'Solo comisión sobre ventas':3,'Comisión y una cuota de arranque':7,'Una comisión fija por cada cliente cerrado':5,'No lo sé, prefiero que me lo propongas':3});
+ s+=pick('urgencia',{'Lo antes posible':3,'En 1 o 2 meses':2,'En 3 meses o más':1});
+ s+=pick('decisor',{'Decido yo':2,'Lo decido con otra persona':1});
+ s=Math.min(100,s);return {s,t:s>=65?'A':s>=45?'B':'C'};
+}
+function ref(){const r=score();return 'CS-'+SLUG+'-'+String(r.s).padStart(2,'0')+r.t}
+function summary(){
+ const p=prog(),nb=B.filter(b=>b.q.filter(x=>filled(x[0])).length>=Math.ceil(b.q.length*.6)).length;
+ const miss=B.filter(b=>b.q.filter(x=>filled(x[0])).length<Math.ceil(b.q.length*.6)).map(b=>b.t);
+ document.getElementById('sum').innerHTML=`<div><b>${p}%</b><span>COMPLETADO</span></div><div><b>${nb}/${B.length}</b><span>BLOQUES</span></div><div><b>${esc(({'Menos de 500 €':'<500','De 500 a 1.500 €':'500-1,5k','De 1.500 a 3.000 €':'1,5-3k','De 3.000 a 6.000 €':'3-6k','Más de 6.000 €':'6k+'})[D.ticket]||'—')}</b><span>TICKET MEDIO €</span></div><div><b>${esc(({'Menos de 5':'<5','De 5 a 15':'5-15','De 15 a 40':'15-40','Más de 40':'40+'})[D.leads]||'—')}</b><span>CONTACTOS / MES</span></div>`;
+ document.getElementById('miss').textContent=miss.length?'Te quedan por completar '+miss.join(', ')+'. Puedes enviarlo igualmente.':'';
+ document.getElementById('ref').textContent=ref();
+}
+function msg(){return `Hola David, soy ${D.nombre||WHO}. Te envío mi diagnóstico de viabilidad (ref. ${ref()}). Te adjunto el PDF con mis respuestas.`}
+function fin(){document.getElementById('done').classList.add('on')}
+function pdf(save){
+ if(!window.jspdf){alert('No se pudo cargar el generador de PDF. Revisa tu conexión e inténtalo de nuevo.');return}
+ const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'a4'}),W=595,H=842,M=48;let y=0;
+ const head=()=>{doc.setFillColor(6,6,6);doc.rect(0,0,W,H,'F');doc.setDrawColor(201,168,76);doc.setLineWidth(.6);doc.line(M,58,W-M,58);doc.setFont('times','bold');doc.setTextColor(201,168,76);doc.setFontSize(10);doc.text('CLOSER SEARCH',M,44);doc.setFont('helvetica','normal');doc.setTextColor(160,154,140);doc.setFontSize(8);doc.text('Diagnóstico de viabilidad · '+WHO+' · Ref. '+ref(),W-M,44,{align:'right'});y=86};
+ const need=h=>{if(y+h>H-56){footer();doc.addPage();head()}};
+ const footer=()=>{doc.setFontSize(8);doc.setTextColor(110,105,95);doc.text('www.closersearch.com · david@closersearch.com · +34 663 347 696',W/2,H-28,{align:'center'})};
+ head();
+ doc.setFont('times','normal');doc.setTextColor(243,238,226);doc.setFontSize(28);doc.text(WHO,M,y+10);y+=34;
+ doc.setFont('times','italic');doc.setTextColor(226,199,127);doc.setFontSize(15);doc.text(SUBT,M,y);y+=18;
+ doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(160,154,140);doc.text(new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}),M,y);y+=26;
+ B.forEach((b,i)=>{
+  need(60);doc.setFillColor(20,19,17);doc.rect(M,y,W-2*M,26,'F');doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(201,168,76);doc.text(`${i+1}. ${b.t.toUpperCase()}`,M+12,y+17);y+=40;
+  b.q.forEach(([id,ty,lab])=>{
+   const v=D[id];const val=Array.isArray(v)?v.join(' · '):(v||'');
+   const ql=doc.splitTextToSize(lab,W-2*M),vl=doc.splitTextToSize(val.trim()?val:'Sin respuesta',W-2*M-14);
+   need(ql.length*12+vl.length*13+18);
+   doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(243,238,226);doc.text(ql,M,y);y+=ql.length*12+3;
+   doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(val.trim()?200:110,val.trim()?194:105,val.trim()?180:95);doc.text(vl,M+12,y+2);
+   doc.setDrawColor(201,168,76);doc.setLineWidth(1);doc.line(M+3,y-7,M+3,y+vl.length*13-6);y+=vl.length*13+12;
+  });y+=6;
+ });
+ footer();
+ if(save)doc.save('Diagnostico viabilidad '+WHO+'.pdf');
+}
+render();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
