@@ -338,5 +338,28 @@ render();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
+
+<!-- CS-PROTECT -->
+<style id="cs-protect">
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}
+#cs-wm{position:fixed;inset:0;z-index:2147483646;pointer-events:none;background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='900'%20height='440'%3E%3Ctext%20x='450'%20y='225'%20text-anchor='middle'%20transform='rotate(-20%20450%20220)'%20font-family='Georgia,serif'%20font-size='15'%20letter-spacing='3'%20fill='%23C9A84C'%20fill-opacity='0.11'%3ECONFIDENCIAL%20·%20PREPARADO%20PARA%20EQUILIBRA%20EXECUTIVE%20·%20CLOSER%20SEARCH%3C/text%3E%3C/svg%3E");background-repeat:repeat}
+img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+@media print{body *{display:none!important}body:after{content:"Documento confidencial de Closer Search. No se permite su impresión.";display:block;padding:40px;font:16px Georgia,serif}}
+</style>
+<div id="cs-wm" aria-hidden="true"></div>
+<script>
+(function(){
+ var ok=function(e){var t=e.target;return t&&(t.closest&&t.closest('input,textarea,select,[contenteditable]'));};
+ ['copy','cut','dragstart','selectstart'].forEach(function(ev){document.addEventListener(ev,function(e){if(!ok(e))e.preventDefault();},true);});
+ document.addEventListener('contextmenu',function(e){e.preventDefault();},true);
+ document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
+  if(k==='f12'||(m&&e.shiftKey&&['i','j','c'].indexOf(k)>-1)||(m&&['u','s','p'].indexOf(k)>-1)||(m&&['c','x','a'].indexOf(k)>-1&&!ok(e))){e.preventDefault();e.stopPropagation();}
+ },true);
+ window.addEventListener('beforeprint',function(){document.body.style.visibility='hidden';});
+ window.addEventListener('afterprint',function(){document.body.style.visibility='';});
+})();
+</script>
+<!-- /CS-PROTECT -->
 </body>
 </html>
